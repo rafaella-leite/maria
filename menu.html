@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08734e">
+  <title>Menu | SIG UFLA</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      max-width: 100%;
+      margin: 0;
+      overflow-x: hidden;
+      background: #fff;
+      color: #111;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    header {
+      width: 100%;
+      height: 96px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding: 0 12px;
+      background: linear-gradient(#00835b, #00613f);
+      box-shadow: 0 4px 9px #0003;
+    }
+
+    .logo {
+      width: 188px;
+      height: 84px;
+      flex: none;
+      object-fit: contain;
+      object-position: left center;
+      background: #fff;
+    }
+
+    .sig {
+      color: #fff;
+      font-size: 56px;
+      font-weight: bold;
+      line-height: 1;
+    }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      margin-left: auto;
+    }
+
+    .icon-button {
+      padding: 4px;
+      border: 0;
+      background: none;
+      color: #fff;
+      font-size: 36px;
+      line-height: 1;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .menu-active {
+      align-self: stretch;
+      display: flex;
+      align-items: center;
+      padding: 0 17px;
+      background: #ffffff25;
+    }
+
+    main {
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 7px 7px 40px;
+      background: #eee;
+    }
+
+    .group {
+      margin: 0 0 9px;
+    }
+
+    .group-title {
+      margin: 0 0 4px;
+      padding: 3px 8px;
+      border: 2px solid #c5c5c5;
+      background: linear-gradient(90deg, #d9d7ea, #fff 22%, #fff);
+      font-size: clamp(19px, 3.2vw, 28px);
+      font-variant: small-caps;
+      text-align: center;
+    }
+
+    .item {
+      min-height: 39px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 3px 10px;
+      color: #3d7448;
+      font-size: clamp(18px, 3.7vw, 29px);
+      line-height: 1.2;
+      text-decoration: none;
+    }
+
+    .item:hover {
+      text-decoration: underline;
+    }
+
+    .bullet {
+      width: 23px;
+      height: 23px;
+      flex: none;
+      border-radius: 50%;
+      background: radial-gradient(
+        circle at 35% 30%,
+        #80b4ed 0,
+        #3676bd 48%,
+        #16447d 100%
+      );
+      box-shadow: 1px 2px 3px #0005;
+    }
+
+    @media (max-width: 520px) {
+      header {
+        height: 74px;
+        gap: clamp(5px, 1.5vw, 10px);
+        padding: 0 6px;
+      }
+
+      .logo {
+        width: clamp(110px, 38vw, 145px);
+        height: 65px;
+      }
+
+      .sig {
+        font-size: clamp(32px, 11vw, 43px);
+      }
+
+      .actions {
+        gap: clamp(3px, 1.5vw, 8px);
+      }
+
+      .icon-button {
+        padding: 2px;
+        font-size: clamp(21px, 7vw, 27px);
+      }
+
+      .menu-active {
+        padding: 0 clamp(8px, 3vw, 15px);
+      }
+
+      main {
+        padding: 6px 5px 36px;
+      }
+
+      .group {
+        margin-bottom: 8px;
+      }
+
+      .group-title {
+        padding: 3px 4px;
+        font-size: clamp(18px, 5.1vw, 24px);
+      }
+
+      .item {
+        min-height: 34px;
+        gap: 9px;
+        padding: 3px 7px;
+        font-size: clamp(17px, 4.8vw, 23px);
+      }
+
+      .bullet {
+        width: 21px;
+        height: 21px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <img
+      class="logo"
+      src="logo-titulo.png"
+      alt="Universidade Federal de Lavras — UFLA"
+    >
+
+    <div class="sig">SIG</div>
+
+    <nav class="actions" aria-label="Ações">
+      <a
+        class="icon-button menu-active"
+        href="menu.html"
+        aria-label="Menu"
+      >☰</a>
+
+      <a
+        class="icon-button"
+        href="dados-pessoais.html"
+        aria-label="Usuário"
+      >●</a>
+
+      <a
+        class="icon-button"
+        href="sig-ufla-login.html"
+        aria-label="Sair"
+      >⏻</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="group">
+      <h2 class="group-title">Concursos e Seleção de Servidores</h2>
+      <a class="item" href="#editais-concursos">
+        <span class="bullet"></span>
+        Editais de Concursos e Seleção de Servidores
+      </a>
+      <a class="item" href="#minhas-inscricoes">
+        <span class="bullet"></span>
+        Minhas Inscrições
+      </a>
+    </section>
+
+    <section class="group">
+      <h2 class="group-title">Educação Infantil</h2>
+      <a class="item" href="#processos-educacao">
+        <span class="bullet"></span>
+        Processos Seletivos de Educação Infantil
+      </a>
+    </section>
+
+    <section class="group">
+      <h2 class="group-title">Graduação</h2>
+
+      <a class="item" href="#analise-socioeconomica">
+        <span class="bullet"></span>Análise Socioeconômica
+      </a>
+      <a class="item" href="#atividade-internacional">
+        <span class="bullet"></span>Atividade Acadêmica Internacional
+      </a>
+      <a class="item" href="#bolsas">
+        <span class="bullet"></span>Bolsas Institucionais
+      </a>
+      <a class="item" href="academico.html">
+        <span class="bullet"></span>Central do Aluno
+      </a>
+      <a class="item" href="#diploma">
+        <span class="bullet"></span>Consultar Liberação de Diploma
+      </a>
+      <a class="item" href="#documentos-academicos">
+        <span class="bullet"></span>Documentos Acadêmicos
+      </a>
+      <a class="item" href="#editais-bolsas">
+        <span class="bullet"></span>Editais de Bolsas Institucionais
+      </a>
+      <a class="item" href="#extensao">
+        <span class="bullet"></span>Entidades de Extensão
+      </a>
+      <a class="item" href="#formatura">
+        <span class="bullet"></span>Formatura
+      </a>
+      <a class="item" href="#horario">
+        <span class="bullet"></span>Horário de Disciplinas
+      </a>
+      <a class="item" href="#matrizes">
+        <span class="bullet"></span>Matrizes Curriculares e Ementas
+      </a>
+      <a class="item" href="#monitorias">
+        <span class="bullet"></span>Monitorias de Disciplinas
+      </a>
+      <a class="item" href="#alteracao-vinculacao">
+        <span class="bullet"></span>Processos de Alteração de Vinculação
+      </a>
+      <a class="item" href="#processos-seletivos">
+        <span class="bullet"></span>Processos Seletivos
+      </a>
+      <a class="item" href="#projetos-comunitarios">
+        <span class="bullet"></span>Projetos Comunitários
+      </a>
+      <a class="item" href="#projetos-extensao">
+        <span class="bullet"></span>Projetos de Extensão
+      </a>
+      <a class="item" href="#projetos-inovacao">
+        <span class="bullet"></span>Projetos de Inovação
+      </a>
+      <a class="item" href="#questionarios">
+        <span class="bullet"></span>Questionários a Responder
+      </a>
+      <a class="item" href="#renovacao-matricula">
+        <span class="bullet"></span>Renovação de Matrícula
+      </a>
+      <a class="item" href="#selecao-bolsas">
+        <span class="bullet"></span>Seleção de Bolsas
+      </a>
+      <a class="item" href="#solicitacoes-estagio">
+        <span class="bullet"></span>Solicitações de Estágio
+      </a>
+    </section>
+
+    <section class="group">
+      <h2 class="group-title">Programa de Gestão e Desempenho</h2>
+      <a class="item" href="#editais-pgd">
+        <span class="bullet"></span>
+        Editais de Programas de Gestão e Desempenho
+      </a>
+    </section>
+  </main>
+
+  <script>
+  document.querySelector(".hamburger").addEventListener("click", () => {
+    window.location.href = "menu.html";
+  });
+</script>
+</body>
+</html>

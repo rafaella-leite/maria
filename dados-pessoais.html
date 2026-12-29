@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08734e">
+  <title>Dados Pessoais | SIG UFLA</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 14px;
+    }
+
+    body {
+      max-width: 100%;
+      margin: 0;
+      overflow-x: hidden;
+      background: #fff;
+      color: #111;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    header {
+      width: 100%;
+      height: 96px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding: 0 12px;
+      background: linear-gradient(#00835b, #00613f);
+      box-shadow: 0 4px 9px #0003;
+    }
+
+    .logo {
+      width: 188px;
+      height: 84px;
+      flex: none;
+      object-fit: contain;
+      object-position: left center;
+      background: #fff;
+    }
+
+    .sig {
+      color: white;
+      font-size: 56px;
+      font-weight: bold;
+      line-height: 1;
+    }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      margin-left: auto;
+    }
+
+    .icon-button {
+      padding: 4px;
+      border: 0;
+      background: none;
+      color: white;
+      font-size: 36px;
+      line-height: 1;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    main {
+      width: 100%;
+      max-width: 1100px;
+      margin: 10px auto 45px;
+      padding: 0 20px;
+    }
+
+    .panel {
+      padding: 17px 12px 26px;
+      border: 2px solid #d0d0d0;
+      background: #eee;
+      box-shadow: 0 4px 12px #0002;
+    }
+
+    h1 {
+      margin: 0 0 16px 5px;
+      font-size: 28px;
+    }
+
+    .index {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 4px;
+      margin: 0 0 28px;
+    }
+
+    .index a {
+      min-height: 38px;
+      display: flex;
+      align-items: center;
+      padding: 5px 11px;
+      border: 2px solid #bcbcbc;
+      background: #ddd;
+      color: #47794f;
+      font-size: 21px;
+      line-height: 1.2;
+      text-decoration: none;
+    }
+
+    .index a:first-child {
+      border-top: 0;
+      border-left: 0;
+      background: transparent;
+    }
+
+    .index a:hover {
+      background: #d2e2d4;
+    }
+
+    .info {
+      position: relative;
+      min-width: 0;
+      margin: 0 0 38px;
+      padding: 30px 18px 17px;
+      border: 2px solid #999;
+      border-top-color: #fff;
+      border-radius: 18px;
+      background: #e7e7e7;
+      scroll-margin-top: 14px;
+    }
+
+    .info legend {
+      position: absolute;
+      top: -22px;
+      left: 38px;
+      max-width: calc(100% - 50px);
+      padding: 2px 28px;
+      border: 1px solid #ddd;
+      border-radius: 24px;
+      background: #fff;
+      box-shadow: 0 1px 2px #777;
+      color: #111;
+      font-size: 25px;
+      font-weight: bold;
+      line-height: 1.2;
+    }
+
+    .row {
+      margin: 7px 0;
+      font-size: clamp(17px, 3vw, 27px);
+      line-height: 1.3;
+      overflow-wrap: anywhere;
+    }
+
+    .row strong {
+      font-weight: 700;
+    }
+
+    @media (max-width: 520px) {
+      header {
+        height: 74px;
+        gap: clamp(5px, 1.5vw, 10px);
+        padding: 0 6px;
+      }
+
+      .logo {
+        width: clamp(110px, 38vw, 145px);
+        height: 65px;
+      }
+
+      .sig {
+        font-size: clamp(32px, 11vw, 43px);
+      }
+
+      .actions {
+        gap: clamp(3px, 1.5vw, 8px);
+      }
+
+      .icon-button {
+        padding: 2px;
+        font-size: clamp(21px, 7vw, 27px);
+      }
+
+      main {
+        margin-top: 9px;
+        padding: 0 10px 30px;
+      }
+
+      .panel {
+        padding: 13px 7px 20px;
+      }
+
+      h1 {
+        margin: 0 0 14px 3px;
+        font-size: clamp(22px, 6vw, 27px);
+      }
+
+      .index {
+        gap: 3px;
+        margin-bottom: 26px;
+      }
+
+      .index a {
+        min-height: 34px;
+        padding: 4px 7px;
+        font-size: clamp(15px, 4.2vw, 20px);
+      }
+
+      .info {
+        margin-bottom: 36px;
+        padding: 27px 12px 15px;
+        border-radius: 16px;
+      }
+
+      .info legend {
+        top: -19px;
+        left: 24px;
+        padding: 2px 19px;
+        font-size: clamp(19px, 5vw, 24px);
+      }
+
+      .row {
+        margin: 7px 0;
+        font-size: clamp(17px, 4.8vw, 22px);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <img
+      class="logo"
+      src="logo-titulo.png"
+      alt="Universidade Federal de Lavras — UFLA"
+    >
+
+    <div class="sig">SIG</div>
+
+    <nav class="actions" aria-label="Ações">
+      <a class="icon-button" href="menu.html" aria-label="Abrir menu">☰</a>
+      <a class="icon-button" href="#geral" aria-label="Usuário">●</a>
+      <a class="icon-button" href="sig-ufla-login.html" aria-label="Sair">⏻</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="panel">
+      <h1>Índice:</h1>
+
+      <nav class="index" aria-label="Índice dos dados pessoais">
+        <a href="#geral">Geral</a>
+        <a href="#nascimento">Dados de<br>Nascimento</a>
+        <a href="#registro">Registro Geral</a>
+        <a href="#titulo">Título Eleitoral</a>
+        <a href="#militar">Documento Militar</a>
+        <a href="#endereco">Endereço</a>
+        <a href="#contato">Contato</a>
+        <a href="#cnh">CNH</a>
+        <a href="#outros">Outros Dados</a>
+      </nav>
+
+      <fieldset class="info" id="geral">
+        <legend>Geral</legend>
+        <p class="row"><strong>Nome Social:</strong> MARIA EDUARDA DE ALMEIDA SILVA</p>
+        <p class="row"><strong>Idade:</strong> 23</p>
+        <p class="row"><strong>Sexo:</strong> Feminino</p>
+        <p class="row"><strong>CPF:</strong> 140.991.686-38</p>
+        <p class="row"><strong>Estado Civil:</strong> Solteira</p>
+        <p class="row"><strong>Afirmação Pessoal:</strong> Preta</p>
+      </fieldset>
+
+      <fieldset class="info" id="nascimento">
+        <legend>Dados de Nascimento</legend>
+        <p class="row"><strong>Data de Nascimento:</strong> 18/11/2002</p>
+        <p class="row"><strong>Nacionalidade:</strong> Brasileira</p>
+        <p class="row"><strong>Tipo de Nacionalidade:</strong> 1</p>
+        <p class="row"><strong>Município de Nascimento:</strong> Lavras</p>
+        <p class="row"><strong>Estado de Nascimento:</strong> Minas Gerais</p>
+        <p class="row"><strong>País de Nascimento:</strong> BRASIL</p>
+        <p class="row"><strong>Nome do Pai:</strong> Renata Lilian Lemos Moreira</p>
+        <p class="row"><strong>Nome da Mãe:</strong> Jefferson Carlos Costa Moreira</p>
+      </fieldset>
+
+      <fieldset class="info" id="registro">
+        <legend>Registro Geral</legend>
+        <p class="row"><strong>Número:</strong> 16635569</p>
+        <p class="row"><strong>Órgão Expedidor:</strong> SSP</p>
+        <p class="row"><strong>Data de Emissão:</strong> 09/11/2015</p>
+      </fieldset>
+
+      <fieldset class="info" id="titulo">
+        <legend>Título Eleitoral</legend>
+        <p class="row"><strong>Número:</strong> —</p>
+        <p class="row"><strong>Zona:</strong> 160</p>
+        <p class="row"><strong>Seção:</strong> —</p>
+        <p class="row"><strong>Município:</strong> —</p>
+      </fieldset>
+
+      <fieldset class="info" id="militar">
+        <legend>Documento Militar</legend>
+        <p class="row"><strong>Número:</strong> —</p>
+        <p class="row"><strong>Tipo:</strong> —</p>
+        <p class="row"><strong>Série:</strong> —</p>
+      </fieldset>
+
+      <fieldset class="info" id="endereco">
+        <legend>Endereço</legend>
+        <p class="row"><strong>Logradouro:</strong> —</p>
+        <p class="row"><strong>Número:</strong> —</p>
+        <p class="row"><strong>Bairro:</strong> —</p>
+        <p class="row"><strong>Município:</strong> —</p>
+        <p class="row"><strong>CEP:</strong> —</p>
+      </fieldset>
+
+      <fieldset class="info" id="contato">
+        <legend>Contato</legend>
+        <p class="row"><strong>E-mail:</strong> —</p>
+        <p class="row"><strong>Telefone:</strong> —</p>
+        <p class="row"><strong>Celular:</strong> —</p>
+      </fieldset>
+
+      <fieldset class="info" id="cnh">
+        <legend>CNH</legend>
+        <p class="row"><strong>Número:</strong> —</p>
+        <p class="row"><strong>Categoria:</strong> —</p>
+        <p class="row"><strong>Validade:</strong> —</p>
+      </fieldset>
+
+      <fieldset class="info" id="outros">
+        <legend>Outros Dados</legend>
+        <p class="row"><strong>Informações adicionais:</strong> —</p>
+      </fieldset>
+    </div>
+  </main>
+</body>
+</html>

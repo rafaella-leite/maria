@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Log-in | SIG UFLA</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      min-height: 100%;
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: #111;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: #fff;
+    }
+
+    .top {
+      height: 94px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding: 0 18px;
+      color: #fff;
+      background: linear-gradient(#007e55, #00583d);
+      box-shadow: 0 5px 9px #0005;
+    }
+
+    .logo {
+      width: 182px;
+      height: 84px;
+      flex: none;
+      object-fit: contain;
+      object-position: left center;
+      background: #fff;
+    }
+
+    .sig {
+      font-size: 54px;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .hamburger {
+      margin-left: auto;
+      padding: 5px;
+      border: 0;
+      color: #fff;
+      background: none;
+      font-size: 37px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .bar {
+      height: 60px;
+      padding: 12px 36px;
+      color: #fff;
+      background: linear-gradient(#183e70, #214978);
+      box-shadow: 0 4px 7px #0004;
+      font-size: 27px;
+      font-weight: bold;
+    }
+
+    main {
+      width: min(100% - 38px, 700px);
+      margin: 22px auto 80px;
+      flex: 1;
+    }
+
+    .help-row {
+      height: 52px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: flex-end;
+      padding-right: 30px;
+    }
+
+    .help {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 8px;
+      border: 1px solid #aaa;
+      color: #3f704c;
+      background: #f7f7f7;
+      box-shadow: 0 1px 2px #0002;
+      font-size: 20px;
+      text-decoration: none;
+    }
+
+    .life {
+      width: 25px;
+      height: 25px;
+      display: grid;
+      place-items: center;
+      border: 3px dotted #16569b;
+      border-radius: 50%;
+      color: #d33435;
+      font-size: 15px;
+      font-weight: bold;
+    }
+
+    .login-box {
+      padding: 7px 8px 14px;
+      border: 2px solid #c7c7c7;
+      border-radius: 0 0 22px 22px;
+      background: #ededed;
+      box-shadow: 0 7px 14px #0003;
+    }
+
+    h1 {
+      height: 43px;
+      margin: 0 0 12px;
+      border-top: 2px solid #c5c5c5;
+      background: #fff;
+      font-size: 28px;
+      font-weight: bold;
+      line-height: 40px;
+      text-align: center;
+    }
+
+    .field {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      align-items: center;
+      margin: 8px 7px;
+    }
+
+    .field label {
+      padding-right: 12px;
+      font-size: 27px;
+      font-weight: bold;
+      text-align: right;
+    }
+
+    .field input {
+      min-width: 0;
+      height: 36px;
+      padding: 3px 8px;
+      border: 2px solid #aaa;
+      background: #ddd;
+      font-size: 19px;
+    }
+
+    .field input::placeholder {
+      color: #aaa;
+    }
+
+    .remember {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin: 16px 0 19px;
+      font-size: 27px;
+      font-weight: bold;
+    }
+
+    .remember input {
+      width: 21px;
+      height: 21px;
+      margin: 0;
+      accent-color: #777;
+    }
+
+    .enter-wrap,
+    .gov-wrap {
+      text-align: center;
+    }
+
+    .enter {
+      padding: 6px 18px;
+      border: 2px solid #ccc;
+      border-radius: 24px;
+      background: linear-gradient(#fff, #d6d6d6);
+      color: #176039;
+      font-size: 21px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .check {
+      margin-right: 4px;
+      color: #111;
+      font-size: 23px;
+    }
+
+    .gov-wrap {
+      margin: 12px 0 13px;
+    }
+
+    .gov {
+      display: inline-block;
+      padding: 14px 25px;
+      border-radius: 40px;
+      background: #2058bb;
+      color: #fff;
+      font-size: 28px;
+      text-decoration: none;
+    }
+
+    .gov strong {
+      font-size: .87em;
+    }
+
+    .links {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      padding-top: 14px;
+      border-top: 2px solid #bcbcbc;
+    }
+
+    .links a {
+      color: #3d7448;
+      font-size: 27px;
+      text-decoration: none;
+    }
+
+    .links a:hover,
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      padding: 27px 12px 22px;
+      border-top: 7px solid #d1d1d1;
+      box-shadow: 0 -5px 9px #0002;
+      color: #777;
+      font-size: 21px;
+      letter-spacing: 1.3px;
+      line-height: 1.9;
+      text-align: center;
+    }
+
+    footer strong,
+    footer a {
+      color: #3e7448;
+    }
+
+    footer a {
+      text-decoration: none;
+    }
+
+    @media (max-width: 520px) {
+      .top {
+        height: 74px;
+        gap: 10px;
+        padding: 0 8px;
+      }
+
+      .logo {
+        width: 145px;
+        height: 65px;
+      }
+
+      .sig {
+        font-size: 43px;
+      }
+
+      .hamburger {
+        font-size: 30px;
+      }
+
+      .bar {
+        height: 49px;
+        padding: 10px 18px;
+        font-size: 23px;
+      }
+
+      main {
+        width: calc(100% - 20px);
+        margin-top: 16px;
+        margin-bottom: 56px;
+      }
+
+      .help-row {
+        height: 49px;
+        padding-right: 18px;
+      }
+
+      .help {
+        font-size: 16px;
+      }
+
+      .life {
+        width: 21px;
+        height: 21px;
+      }
+
+      .login-box {
+        padding: 5px 5px 12px;
+        border-radius: 0 0 17px 17px;
+      }
+
+      h1 {
+        height: 38px;
+        margin-bottom: 11px;
+        font-size: clamp(19px, 5.2vw, 25px);
+        line-height: 36px;
+      }
+
+      .field {
+        grid-template-columns: 82px 1fr;
+        margin: 8px 2px;
+      }
+
+      .field label {
+        padding-right: 7px;
+        font-size: clamp(18px, 5vw, 23px);
+      }
+
+      .field input {
+        height: 34px;
+        font-size: 16px;
+      }
+
+      .remember {
+        margin: 15px 0 17px;
+        font-size: clamp(18px, 5vw, 23px);
+      }
+
+      .remember input {
+        width: 19px;
+        height: 19px;
+      }
+
+      .enter {
+        padding: 5px 15px;
+        font-size: 18px;
+      }
+
+      .gov {
+        padding: 12px 20px;
+        font-size: clamp(20px, 6vw, 25px);
+      }
+
+      .links {
+        gap: 10px;
+        padding-top: 13px;
+      }
+
+      .links a {
+        font-size: clamp(18px, 5vw, 23px);
+      }
+
+      footer {
+        padding-top: 21px;
+        font-size: clamp(14px, 4vw, 18px);
+        letter-spacing: 1px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="top">
+      <!-- Coloque logo-titulo.png na mesma pasta deste arquivo HTML -->
+      <img
+        class="logo"
+        src="logo-titulo.png"
+        alt="Universidade Federal de Lavras — UFLA"
+      >
+
+      <div class="sig">SIG</div>
+      <button class="hamburger" type="button" aria-label="Abrir menu">☰</button>
+    </div>
+
+    <div class="bar">Log-in</div>
+  </header>
+
+  <main>
+    <div class="help-row">
+      <a class="help" href="#ajuda">
+        <span class="life">✚</span>
+        Ajuda
+      </a>
+    </div>
+
+    <section class="login-box">
+      <h1>Autenticação no sistema</h1>
+
+      <form id="loginForm">
+        <div class="field">
+          <label for="login">Login:</label>
+          <input
+            id="login"
+            name="login"
+            placeholder="Login"
+            autocomplete="username"
+          >
+        </div>
+
+        <div class="field">
+          <label for="senha">Senha:</label>
+          <input
+            id="senha"
+            name="senha"
+            type="password"
+            autocomplete="current-password"
+          >
+        </div>
+
+        <label class="remember">
+          <input type="checkbox" name="lembrar">
+          Lembrar login
+        </label>
+
+        <div class="enter-wrap">
+          <button class="enter" type="submit">
+            <span class="check">✓</span> Entrar
+          </button>
+        </div>
+
+        <div class="gov-wrap">
+          <a class="gov" href="#govbr">
+            Entrar com <strong>gov.br</strong>
+          </a>
+        </div>
+      </form>
+
+      <nav class="links" aria-label="Opções de acesso">
+        <a href="#esqueci-senha">Esqueci minha senha</a>
+        <a href="#esqueci-login">Esqueci meu login</a>
+        <a href="#cadastro-externo">Cadastro de usuário externo</a>
+      </nav>
+    </section>
+  </main>
+
+  <footer>
+    Universidade Federal de Lavras - <strong>UFLA</strong><br>
+    SIG-UFLA - Versão <span style="color:#47794f">1.103.20</span><br>
+    <a href="#creditos">Créditos</a>
+  </footer>
+
+  <script>
+  document.querySelector("#loginForm").addEventListener("submit", event => {
+    event.preventDefault();
+
+    const login = document.querySelector("#login").value.trim();
+
+    if (!login) {
+      document.querySelector("#login").focus();
+      return;
+    }
+
+    sessionStorage.setItem("sigLogin", login);
+    window.location.href = "academico.html";
+  });
+</script>
+</body>
+</html>
