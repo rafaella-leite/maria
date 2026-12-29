@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08734e">
+  <title>Central do Aluno | SIG UFLA</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      max-width: 100%;
+      margin: 0;
+      overflow-x: hidden;
+      background: #fff;
+      color: #111;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    header {
+      width: 100%;
+      height: 96px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding: 0 12px;
+      background: linear-gradient(#00835b, #00613f);
+      box-shadow: 0 4px 9px #0003;
+    }
+
+    .logo {
+      width: 188px;
+      height: 84px;
+      flex: none;
+      object-fit: contain;
+      object-position: left center;
+      background: #fff;
+    }
+
+    .sig {
+      color: #fff;
+      font-size: 56px;
+      font-weight: bold;
+      line-height: 1;
+    }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      margin-left: auto;
+    }
+
+    .icon-button {
+      padding: 4px;
+      border: 0;
+      background: none;
+      color: #fff;
+      font-size: 36px;
+      line-height: 1;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .crumb {
+      min-height: 60px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding: 10px max(20px, calc((100% - 1060px) / 2));
+      background: linear-gradient(#183e70, #214978);
+      box-shadow: 0 4px 7px #0004;
+      color: #fff;
+      font-size: clamp(18px, 3.5vw, 27px);
+      font-weight: bold;
+    }
+
+    .crumb a {
+      color: #a9dfa9;
+      text-decoration: none;
+    }
+
+    main {
+      width: 100%;
+      max-width: 1100px;
+      min-height: calc(100vh - 216px);
+      margin: auto;
+      padding: 18px 20px 55px;
+      font-size: clamp(18px, 3.5vw, 28px);
+      line-height: 1.32;
+    }
+
+    h1 {
+      margin: 0 0 7px;
+      border-bottom: 2px solid #a5d8ad;
+      font-size: 1.15em;
+      line-height: 1.25;
+    }
+
+    .intro {
+      margin: 8px 9px;
+    }
+
+    .group-title {
+      margin: 13px 0 5px;
+      font-size: 1.05em;
+    }
+
+    .items {
+      margin: 0 0 0 41px;
+      padding: 0;
+      list-style: none;
+    }
+
+    .items li {
+      position: relative;
+      margin: 2px 0;
+      padding-left: 25px;
+      line-height: 1.27;
+    }
+
+    .items li::before {
+      content: "";
+      position: absolute;
+      top: .31em;
+      left: 0;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: radial-gradient(
+        circle at 35% 30%,
+        #80b4ed 0,
+        #3676bd 48%,
+        #16447d 100%
+      );
+      box-shadow: 1px 2px 3px #0005;
+    }
+
+    .items a {
+      color: #47794f;
+      text-decoration: none;
+    }
+
+    .items a:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      padding: 22px 12px 26px;
+      border-top: 7px solid #d1d1d1;
+      box-shadow: 0 -5px 9px #0002;
+      color: #777;
+      font-size: 18px;
+      letter-spacing: 1px;
+      line-height: 1.9;
+      text-align: center;
+    }
+
+    footer strong {
+      color: #3e7448;
+    }
+
+    @media (max-width: 520px) {
+      header {
+        height: 74px;
+        gap: clamp(5px, 1.5vw, 10px);
+        padding: 0 6px;
+      }
+
+      .logo {
+        width: clamp(110px, 38vw, 145px);
+        height: 65px;
+      }
+
+      .sig {
+        font-size: clamp(32px, 11vw, 43px);
+      }
+
+      .actions {
+        gap: clamp(3px, 1.5vw, 8px);
+      }
+
+      .icon-button {
+        padding: 2px;
+        font-size: clamp(21px, 7vw, 27px);
+      }
+
+      .crumb {
+        min-height: 49px;
+        gap: 10px;
+        padding: 8px 18px;
+        font-size: clamp(17px, 4.8vw, 22px);
+      }
+
+      main {
+        min-height: calc(100vh - 175px);
+        padding: 13px 10px 42px;
+        font-size: clamp(17px, 5vw, 22px);
+      }
+
+      .intro {
+        margin: 8px 9px;
+      }
+
+      .group-title {
+        margin-top: 13px;
+      }
+
+      .items {
+        margin-left: 21px;
+      }
+
+      .items li {
+        padding-left: 23px;
+      }
+
+      .items li::before {
+        width: 17px;
+        height: 17px;
+      }
+
+      footer {
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <img
+      class="logo"
+      src="logo-titulo.png"
+      alt="Universidade Federal de Lavras — UFLA"
+    >
+
+    <div class="sig">SIG</div>
+
+    <nav class="actions" aria-label="Ações">
+      <a class="icon-button" href="menu.html" aria-label="Abrir menu">☰</a>
+      <a class="icon-button" href="dados-pessoais.html" aria-label="Dados pessoais">●</a>
+      <a class="icon-button" href="sig-ufla-login.html" aria-label="Sair">⏻</a>
+    </nav>
+  </header>
+
+  <nav class="crumb" aria-label="Caminho da página">
+    <a href="menu.html">Página Principal</a>
+    <span aria-hidden="true">»</span>
+    <span>Central do Aluno</span>
+  </nav>
+
+  <main>
+    <h1>Central do Aluno</h1>
+
+    <p class="intro">
+      Esta página apresenta uma lista de ferramentas destinadas apenas para
+      <strong>consulta</strong> de dados acadêmicos do aluno.
+    </p>
+
+    <p class="intro">
+      Para realizar outras operações consulte o Menu Principal (menu lateral).
+    </p>
+
+    <section>
+      <h2 class="group-title">Informações do Aluno</h2>
+      <ul class="items">
+        <li><a href="dados-pessoais.html">Visualizar Dados Pessoais</a></li>
+        <li><a href="#alterar-dados">Alterar Dados Pessoais</a></li>
+        <li><a href="#responsaveis">Dados dos Responsáveis/Contatos de Emergência do Aluno</a></li>
+        <li><a href="#dados-aluno">Dados de Aluno</a></li>
+        <li><a href="academico.html">Horário/Local de Disciplinas</a></li>
+        <li><a href="#advertencias">Advertências</a></li>
+        <li><a href="#pendencias">Pendências com a Instituição</a> (nenhuma)</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2 class="group-title">Dados do Curso do Aluno</h2>
+      <ul class="items">
+        <li><a href="#dados-curso">Dados do Curso</a></li>
+        <li><a href="#matriz-curricular">Dados da Matriz Curricular</a></li>
+      </ul>
+    </section>
+
+    <section>
+      <h2 class="group-title">Progressão no Curso</h2>
+      <ul class="items">
+        <li><a href="#cancelar-disciplinas">Cancelar Disciplinas em Andamento</a></li>
+        <li><a href="#disciplinas-cursadas">Disciplinas Cursadas ou em Andamento</a></li>
+        <li>
+          <a href="#progresso">
+            Progresso no Curso /
+            <abbr title="Coeficiente de Rendimento Acadêmico">CRA</abbr>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <section>
+      <h2 class="group-title">Dados da Instituição</h2>
+      <ul class="items">
+        <li><a href="#todas-disciplinas">Todas as Disciplinas</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    Universidade Federal de Lavras - <strong>UFLA</strong><br>
+    SIG-UFLA · Área do aluno
+  </footer>
+</body>
+</html>
